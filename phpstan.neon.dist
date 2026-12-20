@@ -4,3 +4,10 @@ parameters:
   paths:
     - packages/core/src
     - packages/core/tests
+    - packages/view/src
+    - packages/view/tests
+  excludePaths:
+    # Templates run with $this bound to Kalyx\View\Template; checked through the renderer tests.
+    - packages/view/tests/Fixtures/app/screens/*
+    # Compiled templates written by the tests.
+    - packages/*/tests/Fixtures/app/runtime/*
