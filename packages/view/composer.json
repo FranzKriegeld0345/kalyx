@@ -1,0 +1,23 @@
+{
+    "name": "bencebakos/kalyx-view",
+    "description": "Kalyx views: plain PHP templates with automatic escaping, layouts, sections and components.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://github.com/FranzKriegeld0345/kalyx",
+    "support": {
+        "issues": "https://github.com/FranzKriegeld0345/kalyx/issues",
+        "source": "https://github.com/FranzKriegeld0345/kalyx/tree/main/packages/view"
+    },
+    "keywords": ["templates", "views", "escaping", "layouts", "components"],
+    "require": {
+        "php": ">=8.4",
+        "ext-tokenizer": "*",
+        "bencebakos/kalyx-core": "self.version"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kalyx\\View\\": "src/"
+        }
+    },
+    "minimum-stability": "stable"
+}

@@ -10,6 +10,7 @@
     },
     "require": {
         "php": ">=8.4",
+        "ext-tokenizer": "*",
         "nyholm/psr7": "^1.8",
         "nyholm/psr7-server": "^1.1",
         "psr/container": "^2.0",
@@ -24,16 +25,19 @@
         "phpunit/phpunit": "^12.0 || ^13.0"
     },
     "replace": {
-        "bencebakos/kalyx-core": "self.version"
+        "bencebakos/kalyx-core": "self.version",
+        "bencebakos/kalyx-view": "self.version"
     },
     "autoload": {
         "psr-4": {
-            "Kalyx\\Core\\": "packages/core/src/"
+            "Kalyx\\Core\\": "packages/core/src/",
+            "Kalyx\\View\\": "packages/view/src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Kalyx\\Core\\Tests\\": "packages/core/tests/"
+            "Kalyx\\Core\\Tests\\": "packages/core/tests/",
+            "Kalyx\\View\\Tests\\": "packages/view/tests/"
         },
         "classmap": [
             "packages/core/tests/Fixtures/Services/"
