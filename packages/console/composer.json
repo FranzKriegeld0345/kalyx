@@ -1,0 +1,24 @@
+{
+    "name": "bencebakos/kalyx-console",
+    "description": "Kalyx CLI: commands written as attributed classes, generators, caches and introspection (kalyx routes, kalyx graph --json).",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://github.com/FranzKriegeld0345/kalyx",
+    "support": {
+        "issues": "https://github.com/FranzKriegeld0345/kalyx/issues",
+        "source": "https://github.com/FranzKriegeld0345/kalyx/tree/main/packages/console"
+    },
+    "keywords": ["cli", "console", "commands", "introspection", "generators"],
+    "require": {
+        "php": ">=8.4",
+        "bencebakos/kalyx-core": "self.version",
+        "composer-runtime-api": "^2.2",
+        "symfony/console": "^7.4 || ^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kalyx\\Console\\": "src/"
+        }
+    },
+    "minimum-stability": "stable"
+}

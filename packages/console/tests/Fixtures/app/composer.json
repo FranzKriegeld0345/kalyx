@@ -1,0 +1,8 @@
+{
+    "name": "kalyx/console-fixture",
+    "autoload": {
+        "psr-4": {
+            "Shop\\": "src/"
+        }
+    }
+}

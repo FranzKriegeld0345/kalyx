@@ -1,0 +1,3 @@
+<?php /* $this->component('{{ name }}', [...]) — a component sees only the values it is given. */ ?>
+<div class="{{ name }}">
+</div>

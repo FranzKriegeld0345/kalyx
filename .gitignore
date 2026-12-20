@@ -12,3 +12,6 @@ Thumbs.db
 !/packages/*/tests/Fixtures/**/.env
 
 /packages/*/tests/Fixtures/app/runtime/
+
+/sandbox/vendor/
+/sandbox/composer.lock

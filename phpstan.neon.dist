@@ -6,8 +6,12 @@ parameters:
     - packages/core/tests
     - packages/view/src
     - packages/view/tests
+    - packages/console/src
+    - packages/console/tests
   excludePaths:
     # Templates run with $this bound to Kalyx\View\Template; checked through the renderer tests.
     - packages/view/tests/Fixtures/app/screens/*
+    # Generator templates are PHP source with placeholders, not code.
+    - packages/console/resources/stubs/*
     # Compiled templates written by the tests.
     - packages/*/tests/Fixtures/app/runtime/*

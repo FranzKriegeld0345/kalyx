@@ -21,7 +21,7 @@ Requires PHP 8.4 or newer. Source: https://github.com/FranzKriegeld0345/kalyx
 | `bencebakos/kalyx-security` | Sessions, CSRF, auth, policies, rate limits | planned |
 | `bencebakos/kalyx-events` | PSR-14 events and listeners | planned |
 | `bencebakos/kalyx-scheduler` | Scheduled tasks from one cron line | planned |
-| `bencebakos/kalyx-console` | The `kalyx` CLI, generators, introspection | planned |
+| [`bencebakos/kalyx-console`](packages/console) | The `kalyx` CLI, generators, introspection | in progress |
 | `bencebakos/kalyx-log` | PSR-3 file logger | planned |
 | `bencebakos/kalyx-skeleton` | Empty application (`composer create-project`) | planned |
 

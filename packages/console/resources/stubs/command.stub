@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use Kalyx\Console\Attribute\Command;
+use Kalyx\Console\Output;
+
+#[Command('{{ name }}', '{{ description }}')]
+final readonly class {{ class }}
+{
+    /**
+     * Parameters without a default are arguments, with a default options (--name=value),
+     * bool ones flags (--force). Services can be asked for in the constructor.
+     */
+    public function __invoke(Output $output): int
+    {
+        $output->info('{{ name }} ran.');
+
+        return 0;
+    }
+}
