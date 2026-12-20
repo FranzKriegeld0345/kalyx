@@ -1,0 +1,6 @@
+parameters:
+  level: max
+  tmpDir: .phpstan.cache
+  paths:
+    - packages/core/src
+    - packages/core/tests

@@ -1,0 +1,12 @@
+/vendor/
+/composer.lock
+/.phpunit.cache/
+/.phpstan.cache/
+/build/
+.env
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+!/packages/*/tests/Fixtures/**/.env

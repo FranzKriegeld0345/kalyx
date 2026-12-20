@@ -1,0 +1,54 @@
+{
+    "name": "bencebakos/kalyx",
+    "description": "Kalyx monorepo: a small, modular PHP framework without magic.",
+    "type": "project",
+    "license": "MIT",
+    "homepage": "https://github.com/FranzKriegeld0345/kalyx",
+    "support": {
+        "issues": "https://github.com/FranzKriegeld0345/kalyx/issues",
+        "source": "https://github.com/FranzKriegeld0345/kalyx"
+    },
+    "require": {
+        "php": ">=8.4",
+        "nyholm/psr7": "^1.8",
+        "nyholm/psr7-server": "^1.1",
+        "psr/container": "^2.0",
+        "psr/http-factory": "^1.1",
+        "psr/http-message": "^2.0",
+        "psr/http-server-handler": "^1.0",
+        "psr/http-server-middleware": "^1.0",
+        "psr/log": "^3.0"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.0 || ^13.0"
+    },
+    "replace": {
+        "bencebakos/kalyx-core": "self.version"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kalyx\\Core\\": "packages/core/src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Kalyx\\Core\\Tests\\": "packages/core/tests/"
+        },
+        "classmap": [
+            "packages/core/tests/Fixtures/Services/"
+        ]
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "check": [
+            "@test",
+            "@analyse"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}
