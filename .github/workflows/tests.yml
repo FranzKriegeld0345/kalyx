@@ -16,12 +16,42 @@ jobs:
       matrix:
         php: ['8.4', '8.5', '8.6']
 
+    # kalyx-db runs the same integration tests on SQLite, MySQL and PostgreSQL.
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: kalyx
+          MYSQL_DATABASE: kalyx_test
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pkalyx"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: kalyx
+          POSTGRES_DB: kalyx_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+
+    env:
+      KALYX_TEST_MYSQL_DATABASE: kalyx_test
+      KALYX_TEST_MYSQL_USERNAME: root
+      KALYX_TEST_MYSQL_PASSWORD: kalyx
+      KALYX_TEST_PGSQL_DATABASE: kalyx_test
+      KALYX_TEST_PGSQL_USERNAME: postgres
+      KALYX_TEST_PGSQL_PASSWORD: kalyx
+
     steps:
       - uses: actions/checkout@v4
 
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
+          extensions: pdo, pdo_sqlite, pdo_mysql, pdo_pgsql
           coverage: none
 
       - name: Install dependencies

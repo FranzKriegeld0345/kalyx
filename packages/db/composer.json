@@ -1,0 +1,29 @@
+{
+    "name": "bencebakos/kalyx-db",
+    "description": "Kalyx database layer: PDO connections for MySQL/MariaDB, PostgreSQL and SQLite, a query builder, schema migrations and seeds.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://github.com/FranzKriegeld0345/kalyx",
+    "support": {
+        "issues": "https://github.com/FranzKriegeld0345/kalyx/issues",
+        "source": "https://github.com/FranzKriegeld0345/kalyx/tree/main/packages/db"
+    },
+    "keywords": ["database", "pdo", "mysql", "mariadb", "postgresql", "sqlite", "query builder", "migrations"],
+    "require": {
+        "php": ">=8.4",
+        "ext-pdo": "*",
+        "bencebakos/kalyx-core": "self.version"
+    },
+    "suggest": {
+        "ext-pdo_mysql": "For MySQL and MariaDB",
+        "ext-pdo_pgsql": "For PostgreSQL",
+        "ext-pdo_sqlite": "For SQLite",
+        "bencebakos/kalyx-console": "For kalyx migrate, migrate:rollback, migrate:status, db:seed and make:migration"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kalyx\\Db\\": "src/"
+        }
+    },
+    "minimum-stability": "stable"
+}

@@ -4,18 +4,17 @@ declare(strict_types=1);
 
 namespace App\Records;
 
-use Kalyx\Core\Paths;
+use Kalyx\Db\Database;
+use Kalyx\Db\Query\Query;
+use Kalyx\Db\Rows;
 
 /**
- * Posts from content/posts/*.php, newest first. Each file returns one array.
- * When kalyx-db is ready, only this class changes.
+ * The journal posts, from the posts and post_tags tables. Tags are loaded for a whole list
+ * of posts in one extra query, never one query per post.
  */
-final class PostRepository
+final readonly class PostRepository
 {
-    /** @var list<Post>|null */
-    private ?array $posts = null;
-
-    public function __construct(private readonly Paths $paths)
+    public function __construct(private Database $db)
     {
     }
 
@@ -24,18 +23,12 @@ final class PostRepository
      */
     public function all(): array
     {
-        return $this->posts ??= $this->load();
+        return $this->load($this->posts());
     }
 
     public function find(string $slug): ?Post
     {
-        foreach ($this->all() as $post) {
-            if ($post->slug === $slug) {
-                return $post;
-            }
-        }
-
-        return null;
+        return $this->load($this->posts()->where('slug', $slug))[0] ?? null;
     }
 
     /**
@@ -43,7 +36,7 @@ final class PostRepository
      */
     public function tagged(string $tag): array
     {
-        return array_values(array_filter($this->all(), static fn (Post $post): bool => in_array($tag, $post->tags, true)));
+        return $this->load($this->posts()->whereIn('id', $this->db->table('post_tags')->select('post_id')->where('tag', $tag)));
     }
 
     /**
@@ -55,13 +48,9 @@ final class PostRepository
     {
         $counts = [];
 
-        foreach ($this->all() as $post) {
-            foreach ($post->tags as $tag) {
-                $counts[$tag] = ($counts[$tag] ?? 0) + 1;
-            }
+        foreach ($this->db->table('post_tags')->select('tag', new \Kalyx\Db\Raw('COUNT(*) AS posts'))->groupBy('tag')->orderByDesc('posts')->orderBy('tag')->get() as $row) {
+            $counts[(string) $row['tag']] = (int) $row['posts'];
         }
-
-        arsort($counts);
 
         return $counts;
     }
@@ -73,38 +62,43 @@ final class PostRepository
      */
     public function neighbours(Post $post): array
     {
-        $posts = $this->all();
-        $index = array_search($post, $posts, true);
+        $published = $post->published->format('Y-m-d H:i:s');
+        $newer = $this->db->table('posts')->where('published_at', '>', $published)->orderBy('published_at')->limit(1);
+        $older = $this->db->table('posts')->where('published_at', '<', $published)->orderByDesc('published_at')->limit(1);
 
         return [
-            'newer' => is_int($index) ? ($posts[$index - 1] ?? null) : null,
-            'older' => is_int($index) ? ($posts[$index + 1] ?? null) : null,
+            'newer' => $this->load($newer)[0] ?? null,
+            'older' => $this->load($older)[0] ?? null,
         ];
+    }
+
+    private function posts(): Query
+    {
+        return $this->db->table('posts')->orderByDesc('published_at');
     }
 
     /**
      * @return list<Post>
      */
-    private function load(): array
+    private function load(Query $query): array
     {
-        $posts = [];
+        $rows = $query->get();
 
-        foreach (glob($this->paths->root('content/posts/*.php')) ?: [] as $file) {
-            /** @var array{title: string, published: string, excerpt: string, body: string, tags: list<string>} $data */
-            $data = require $file;
-
-            $posts[] = new Post(
-                basename($file, '.php'),
-                $data['title'],
-                new \DateTimeImmutable($data['published'], new \DateTimeZone('Europe/Budapest')),
-                $data['excerpt'],
-                $data['body'],
-                $data['tags'],
-            );
+        if ($rows === []) {
+            return [];
         }
 
-        usort($posts, static fn (Post $a, Post $b): int => $b->published <=> $a->published);
+        $tags = Rows::groupBy(
+            $this->db->table('post_tags')->whereIn('post_id', Rows::pluck($rows, 'id'))->orderBy('tag')->get(),
+            'post_id',
+        );
 
-        return $posts;
+        return array_map(
+            static fn (array $row): Post => Post::fromRow($row, array_map(
+                static fn (array $tag): string => (string) $tag['tag'],
+                $tags[(int) $row['id']] ?? [],
+            )),
+            $rows,
+        );
     }
 }

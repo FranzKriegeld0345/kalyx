@@ -10,6 +10,7 @@
     },
     "require": {
         "php": ">=8.4",
+        "ext-pdo": "*",
         "ext-tokenizer": "*",
         "composer-runtime-api": "^2.2",
         "nyholm/psr7": "^1.8",
@@ -27,22 +28,25 @@
         "phpunit/phpunit": "^12.0 || ^13.0"
     },
     "replace": {
+        "bencebakos/kalyx-console": "self.version",
         "bencebakos/kalyx-core": "self.version",
-        "bencebakos/kalyx-view": "self.version",
-        "bencebakos/kalyx-console": "self.version"
+        "bencebakos/kalyx-db": "self.version",
+        "bencebakos/kalyx-view": "self.version"
     },
     "autoload": {
         "psr-4": {
             "Kalyx\\Core\\": "packages/core/src/",
             "Kalyx\\View\\": "packages/view/src/",
-            "Kalyx\\Console\\": "packages/console/src/"
+            "Kalyx\\Console\\": "packages/console/src/",
+            "Kalyx\\Db\\": "packages/db/src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
             "Kalyx\\Core\\Tests\\": "packages/core/tests/",
             "Kalyx\\View\\Tests\\": "packages/view/tests/",
-            "Kalyx\\Console\\Tests\\": "packages/console/tests/"
+            "Kalyx\\Console\\Tests\\": "packages/console/tests/",
+            "Kalyx\\Db\\Tests\\": "packages/db/tests/"
         },
         "classmap": [
             "packages/core/tests/Fixtures/Services/"

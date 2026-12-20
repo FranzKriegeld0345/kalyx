@@ -113,8 +113,9 @@ final class RendererTest extends TestCase
 
         self::assertCount(4, $compiled);
 
+        // Older than any source file, however old the checkout is.
         foreach ($compiled as $file) {
-            touch($file, time() - 3600);
+            touch($file, 86400);
         }
 
         $this->show();

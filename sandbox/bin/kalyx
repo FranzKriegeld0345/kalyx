@@ -7,12 +7,13 @@ use App\AppProvider;
 use Kalyx\Console\Console;
 use Kalyx\Console\ConsoleProvider;
 use Kalyx\Core\Application;
+use Kalyx\Db\DbProvider;
 use Kalyx\View\ViewProvider;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 date_default_timezone_set('Europe/Budapest');
 
-$app = Application::create(dirname(__DIR__), [ViewProvider::class, ConsoleProvider::class, AppProvider::class]);
+$app = Application::create(dirname(__DIR__), [ViewProvider::class, DbProvider::class, ConsoleProvider::class, AppProvider::class]);
 
 exit(Console::for($app)->run());

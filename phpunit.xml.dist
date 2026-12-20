@@ -20,6 +20,9 @@
         <testsuite name="console">
             <directory>packages/console/tests</directory>
         </testsuite>
+        <testsuite name="db">
+            <directory>packages/db/tests</directory>
+        </testsuite>
     </testsuites>
     <source>
         <include>

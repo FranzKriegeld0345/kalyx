@@ -7,6 +7,7 @@
         "php": ">=8.4",
         "bencebakos/kalyx-console": "dev-main",
         "bencebakos/kalyx-core": "dev-main",
+        "bencebakos/kalyx-db": "dev-main",
         "bencebakos/kalyx-view": "dev-main"
     },
     "repositories": [
@@ -18,6 +19,7 @@
                 "versions": {
                     "bencebakos/kalyx-console": "dev-main",
                     "bencebakos/kalyx-core": "dev-main",
+                    "bencebakos/kalyx-db": "dev-main",
                     "bencebakos/kalyx-view": "dev-main"
                 }
             }
