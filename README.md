@@ -18,7 +18,7 @@ Requires PHP 8.4 or newer. Source: https://github.com/FranzKriegeld0345/kalyx
 | [`bencebakos/kalyx-core`](packages/core) | Kernel, router, middleware, container, paths, config | in progress |
 | [`bencebakos/kalyx-db`](packages/db) | MySQL/MariaDB, PostgreSQL and SQLite: query builder, migrations, seeds | in progress |
 | [`bencebakos/kalyx-view`](packages/view) | PHP templates with automatic escaping, layouts, components | in progress |
-| `bencebakos/kalyx-security` | Sessions, CSRF, auth, policies, rate limits | planned |
+| [`bencebakos/kalyx-security`](packages/security) | Sessions, CSRF, sign-in, policies, rate limits, signed tokens | in progress |
 | `bencebakos/kalyx-events` | PSR-14 events and listeners | planned |
 | `bencebakos/kalyx-scheduler` | Scheduled tasks from one cron line | planned |
 | [`bencebakos/kalyx-console`](packages/console) | The `kalyx` CLI, generators, introspection | in progress |

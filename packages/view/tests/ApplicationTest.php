@@ -49,6 +49,7 @@ final class ApplicationTest extends TestCase
         self::assertSame(404, $response->getStatusCode());
         self::assertStringContainsString('<title>Nincs ilyen oldal</title>', $body);
         self::assertStringContainsString('<h1>404 – nincs ilyen oldal</h1>', $body);
+        self::assertMatchesRegularExpression('~<p class="path">/[^<]*</p>~', $body);
         self::assertStringContainsString($response->getHeaderLine('X-Request-Id'), $body);
     }
 

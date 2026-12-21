@@ -91,6 +91,15 @@ final class SqlTest extends TestCase
         self::assertSame('SELECT * FROM `vods` WHERE 1 = 0 AND 1 = 1', self::mysql()->whereIn('id', [])->whereNotIn('id', [])->toSql());
     }
 
+    public function testWhereContainsMatchesTextLiterally(): void
+    {
+        $query = self::mysql()->whereContains(['title', 'body'], '50%_off!');
+
+        self::assertSame("SELECT * FROM `vods` WHERE (`title` LIKE ? ESCAPE '!' OR `body` LIKE ? ESCAPE '!')", $query->toSql());
+        self::assertSame(['%50!%!_off!!%', '%50!%!_off!!%'], $query->bindings());
+        self::assertStringContainsString('"title" ILIKE ?', self::pgsql()->whereContains('title', 'x')->toSql());
+    }
+
     public function testSubqueries(): void
     {
         $tagged = self::mysql('vod_tags')->select('vod_id')->where('tag', 'speedrun');

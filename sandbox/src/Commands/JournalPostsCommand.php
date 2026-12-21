@@ -11,7 +11,7 @@ use Kalyx\Console\Attribute\Command;
 use Kalyx\Console\Attribute\Option;
 use Kalyx\Console\Output;
 
-#[Command('journal:posts', 'List the journal posts, newest first')]
+#[Command('journal:posts', 'List the journal posts, newest first (scheduled ones too)')]
 final readonly class JournalPostsCommand
 {
     public function __construct(private PostRepository $posts)
@@ -20,7 +20,7 @@ final readonly class JournalPostsCommand
 
     public function __invoke(Output $output, #[Option('Only posts with this tag')] string $tag = ''): void
     {
-        $posts = $tag === '' ? $this->posts->all() : $this->posts->tagged($tag);
+        $posts = $tag === '' ? $this->posts->everything() : $this->posts->tagged($tag);
 
         $output->table(['Date', 'Slug', 'Title', 'Min', 'Tags'], array_map(
             static fn (Post $post): array => [

@@ -138,6 +138,21 @@ abstract class DatabaseTestCase extends TestCase
         self::assertFalse($this->db->table('books')->where('views', '>', 100)->exists());
     }
 
+    public function testWhereContains(): void
+    {
+        $author = $this->author();
+        $this->db->table('books')->insert([
+            ['author_id' => $author, 'title' => 'Az ajtó'],
+            ['author_id' => $author, 'title' => '100% Magda'],
+            ['author_id' => $author, 'title' => 'Mózeskönyv'],
+        ]);
+
+        self::assertSame(['100% Magda'], $this->db->table('books')->whereContains('title', '0%')->pluck('title'));
+        self::assertSame(['100% Magda'], $this->db->table('books')->whereContains(['title'], 'MAGDA')->pluck('title'));
+        self::assertSame([], $this->db->table('books')->whereContains('title', '_')->pluck('title'));
+        self::assertSame(3, $this->db->table('books')->whereContains('title', '')->count());
+    }
+
     public function testPaginate(): void
     {
         $author = $this->author();

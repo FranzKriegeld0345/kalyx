@@ -11,6 +11,8 @@ return static fn (Env $env): array => [
         'sqlite' => [
             'driver' => 'sqlite',
             'database' => 'runtime/journal.sqlite',
+            // Keep the statements of a request, for the Server-Timing header (App\Layers\ServerTiming).
+            'log' => true,
         ],
         'mysql' => [
             'driver' => 'mysql',
@@ -19,6 +21,7 @@ return static fn (Env $env): array => [
             'database' => $env->get('DB_DATABASE', 'kalyx_sandbox'),
             'username' => $env->get('DB_USERNAME', 'kalyx_sandbox'),
             'password' => $env->get('DB_PASSWORD', ''),
+            'log' => true,
         ],
     ],
 ];

@@ -15,7 +15,8 @@ use Psr\Http\Message\ServerRequestInterface;
  * Error pages from screens/errors/<status>.php (or errors/default.php), with the layout.
  * JSON requests, missing templates and a template that fails itself fall back to the core page.
  *
- * Template data: $status, $title, $requestId, and $error only when debug is on.
+ * Template data: $status, $title, $requestId, $path (the request path, to pick a layout by
+ * site section), and $error only when debug is on.
  */
 final readonly class ViewErrorRenderer implements ErrorRenderer
 {
@@ -41,6 +42,7 @@ final readonly class ViewErrorRenderer implements ErrorRenderer
                 'status' => $status,
                 'title' => $error instanceof HttpException && $error->getMessage() !== '' ? $error->getMessage() : null,
                 'requestId' => is_string($requestId) ? $requestId : null,
+                'path' => $request->getUri()->getPath(),
                 'error' => $debug ? $error : null,
             ]));
         } catch (\Throwable) {

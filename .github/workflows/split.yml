@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [core, view, console, db]
+        package: [core, view, console, db, security]
 
     steps:
       - name: Skip without SPLIT_TOKEN

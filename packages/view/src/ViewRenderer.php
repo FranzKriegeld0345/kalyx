@@ -20,6 +20,9 @@ final class ViewRenderer
     /** @var array<string, string> */
     private array $versions = [];
 
+    /** @var array<string, mixed> */
+    private array $shared = [];
+
     private readonly Compiler $compiler;
 
     /**
@@ -33,11 +36,20 @@ final class ViewRenderer
         $this->compiler = new Compiler();
     }
 
+    /**
+     * Give a variable to every template, component and layout. For service providers;
+     * data passed to a view wins over a shared value with the same name.
+     */
+    public function share(string $name, mixed $value): void
+    {
+        $this->shared[$name] = $value;
+    }
+
     public function render(View $view): string
     {
+        $data = [...$this->shared, ...$view->data];
         $template = new Template($this);
-        $content = $template->run($this->compiled($view->name), $view->data);
-        $data = $view->data;
+        $content = $template->run($this->compiled($view->name), $data);
         $seen = [$view->name => true];
 
         while (($layout = $template->pendingLayout()) !== null) {

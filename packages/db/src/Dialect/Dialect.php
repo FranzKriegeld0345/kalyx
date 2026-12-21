@@ -84,6 +84,12 @@ abstract class Dialect
         return implode(', ', array_map($this->quote(...), $identifiers));
     }
 
+    /** The operator for a case-insensitive LIKE. */
+    public function like(): string
+    {
+        return 'LIKE';
+    }
+
     public function limit(?int $limit, ?int $offset): string
     {
         $sql = $limit !== null ? ' LIMIT ' . $limit : '';

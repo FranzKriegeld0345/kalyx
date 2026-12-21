@@ -31,6 +31,7 @@
         "bencebakos/kalyx-console": "self.version",
         "bencebakos/kalyx-core": "self.version",
         "bencebakos/kalyx-db": "self.version",
+        "bencebakos/kalyx-security": "self.version",
         "bencebakos/kalyx-view": "self.version"
     },
     "autoload": {
@@ -38,7 +39,8 @@
             "Kalyx\\Core\\": "packages/core/src/",
             "Kalyx\\View\\": "packages/view/src/",
             "Kalyx\\Console\\": "packages/console/src/",
-            "Kalyx\\Db\\": "packages/db/src/"
+            "Kalyx\\Db\\": "packages/db/src/",
+            "Kalyx\\Security\\": "packages/security/src/"
         }
     },
     "autoload-dev": {
@@ -46,7 +48,8 @@
             "Kalyx\\Core\\Tests\\": "packages/core/tests/",
             "Kalyx\\View\\Tests\\": "packages/view/tests/",
             "Kalyx\\Console\\Tests\\": "packages/console/tests/",
-            "Kalyx\\Db\\Tests\\": "packages/db/tests/"
+            "Kalyx\\Db\\Tests\\": "packages/db/tests/",
+            "Kalyx\\Security\\Tests\\": "packages/security/tests/"
         },
         "classmap": [
             "packages/core/tests/Fixtures/Services/"

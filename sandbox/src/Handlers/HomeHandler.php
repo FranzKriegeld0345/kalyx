@@ -18,7 +18,7 @@ final class HomeHandler
                 ['name' => 'kalyx-core', 'what' => 'Kernel, router, middleware, konténer, Paths, config', 'status' => 'kész'],
                 ['name' => 'kalyx-view', 'what' => 'PHP-sablonok automatikus escape-pel, layoutok, komponensek', 'status' => 'kész'],
                 ['name' => 'kalyx-db', 'what' => 'MySQL, PostgreSQL, SQLite: query builder, migrációk, seedek', 'status' => 'kész'],
-                ['name' => 'kalyx-security', 'what' => 'Session, CSRF, auth, rate limit', 'status' => 'tervben'],
+                ['name' => 'kalyx-security', 'what' => 'Session, CSRF, belépés, jogosultságok, rate limit', 'status' => 'kész'],
                 ['name' => 'kalyx-console', 'what' => 'CLI, generátorok, introspekció', 'status' => 'kész'],
             ],
         ]);

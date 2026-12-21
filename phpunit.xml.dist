@@ -23,6 +23,9 @@
         <testsuite name="db">
             <directory>packages/db/tests</directory>
         </testsuite>
+        <testsuite name="security">
+            <directory>packages/security/tests</directory>
+        </testsuite>
     </testsuites>
     <source>
         <include>

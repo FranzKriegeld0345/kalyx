@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kalyx\Console;
 
+use Symfony\Component\Console\Exception\MissingInputException;
 use Symfony\Component\Console\Formatter\OutputFormatter;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
@@ -74,8 +75,33 @@ final readonly class Output
         );
     }
 
+    /** Ask for a line of text. Fails when there is nobody to answer (a script, cron). */
+    public function ask(string $question): string
+    {
+        return $this->answer($question, hidden: false);
+    }
+
+    /** Ask for a password or other secret: the typed text is not shown. */
+    public function secret(string $question): string
+    {
+        return $this->answer($question, hidden: true);
+    }
+
     public function isVerbose(): bool
     {
         return $this->io->isVerbose();
+    }
+
+    private function answer(string $question, bool $hidden): string
+    {
+        $text = OutputFormatter::escape($question);
+
+        try {
+            $answer = $hidden ? $this->io->askHidden($text) : $this->io->ask($text);
+        } catch (MissingInputException) {
+            $answer = null;
+        }
+
+        return is_string($answer) && $answer !== '' ? $answer : throw new CommandFailed(sprintf('No answer to "%s".', $question));
     }
 }

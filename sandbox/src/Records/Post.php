@@ -20,6 +20,7 @@ final readonly class Post
         public string $excerpt,
         public string $body,
         public array $tags,
+        public int $views = 0,
     ) {
     }
 
@@ -30,13 +31,14 @@ final readonly class Post
     public static function fromRow(array $row, array $tags): self
     {
         return new self(
-            (int) $row['id'],
-            (string) $row['slug'],
-            (string) $row['title'],
-            new \DateTimeImmutable((string) $row['published_at']),
-            (string) $row['excerpt'],
-            (string) $row['body'],
+            self::int($row['id'] ?? null),
+            self::text($row['slug'] ?? null),
+            self::text($row['title'] ?? null),
+            new \DateTimeImmutable(self::text($row['published_at'] ?? null)),
+            self::text($row['excerpt'] ?? null),
+            self::text($row['body'] ?? null),
             $tags,
+            self::int($row['views'] ?? 0),
         );
     }
 
@@ -44,5 +46,41 @@ final readonly class Post
     public function readingMinutes(): int
     {
         return max(1, (int) round(str_word_count(strip_tags($this->body), 0, 'áéíóöőúüűÁÉÍÓÖŐÚÜŰ') / 200));
+    }
+
+    /** Waiting for its publication time. */
+    public function isScheduled(?\DateTimeImmutable $now = null): bool
+    {
+        return $this->published > ($now ?? new \DateTimeImmutable());
+    }
+
+    /**
+     * For the JSON API.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(bool $withBody = false): array
+    {
+        $data = [
+            'slug' => $this->slug,
+            'title' => $this->title,
+            'published' => $this->published->format(DATE_ATOM),
+            'excerpt' => $this->excerpt,
+            'tags' => $this->tags,
+            'views' => $this->views,
+            'reading_minutes' => $this->readingMinutes(),
+        ];
+
+        return $withBody ? [...$data, 'body_html' => $this->body] : $data;
+    }
+
+    private static function int(mixed $value): int
+    {
+        return is_numeric($value) ? (int) $value : 0;
+    }
+
+    private static function text(mixed $value): string
+    {
+        return is_scalar($value) ? (string) $value : '';
     }
 }

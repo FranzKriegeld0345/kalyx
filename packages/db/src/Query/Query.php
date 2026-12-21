@@ -133,6 +133,28 @@ final class Query
         return $this->pushWhere('AND', $this->connection->dialect->quote($column) . ' BETWEEN ? AND ?', [$from, $to]);
     }
 
+    /**
+     * Rows where any of the columns contains $text. The text is matched as it is: % and _
+     * in a search box mean themselves, not wildcards. Case-insensitive (ILIKE on
+     * PostgreSQL; on SQLite only for ASCII letters).
+     *
+     * @param string|list<string> $columns
+     */
+    public function whereContains(string|array $columns, string $text): self
+    {
+        $columns = (array) $columns;
+
+        if ($columns === []) {
+            throw new \InvalidArgumentException('whereContains() needs at least one column.');
+        }
+
+        $dialect = $this->connection->dialect;
+        $pattern = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $text) . '%';
+        $parts = array_map(static fn (string $column): string => $dialect->quote($column) . ' ' . $dialect->like() . " ? ESCAPE '!'", $columns);
+
+        return $this->pushWhere('AND', '(' . implode(' OR ', $parts) . ')', array_fill(0, count($columns), $pattern));
+    }
+
     /** Rows for which the subquery returns something. */
     public function whereExists(Query $query): self
     {
@@ -317,7 +339,8 @@ final class Query
     }
 
     /**
-     * The values of one column, keyed by another when $key is given.
+     * The values of one column, keyed by another when $key is given. Replaces the select
+     * list: to order or filter by a select alias (COUNT(*) AS n), use get() and Rows::pluck().
      *
      * @return array<array-key, mixed>
      */

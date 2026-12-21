@@ -22,9 +22,16 @@ $pageDescription = $description ?? 'Egy kicsi PHP framework építésének napl�
         <a class="masthead__name" href="<?= $this->url('journal.index') ?>">Kalyx napló</a>
         <nav class="masthead__nav" aria-label="Fő menü">
             <a href="<?= $this->url('journal.index') ?>">Bejegyzések</a>
+            <a href="<?= $this->url('journal.archive') ?>">Archívum</a>
             <a href="<?= $this->url('journal.about') ?>">Rólam</a>
             <a href="<?= $this->url('journal.feed') ?>">Feed</a>
         </nav>
+        <?php if (!isset($query)): /* The search page has its own, larger form. */ ?>
+        <form class="search" action="<?= $this->url('journal.search') ?>" method="get" role="search">
+            <label class="visually-hidden" for="q">Keresés a naplóban</label>
+            <input id="q" type="search" name="q" maxlength="100" placeholder="Keresés…">
+        </form>
+        <?php endif ?>
     </header>
 
     <main>
@@ -32,7 +39,8 @@ $pageDescription = $description ?? 'Egy kicsi PHP framework építésének napl�
     </main>
 
     <footer class="colophon">
-        <p>A Kalyx frameworkön fut, adatbázis nélkül. <a href="<?= $this->url('home') ?>">Tesztoldal</a> · <a href="https://github.com/FranzKriegeld0345/kalyx">Forráskód</a></p>
+        <p>A Kalyx frameworkön fut: kalyx-core, kalyx-view, kalyx-db, kalyx-security és kalyx-console. <a href="<?= $this->url('journal.about') ?>">Hogyan készült?</a></p>
+        <p><a href="<?= $this->url('api.journal.index') ?>">JSON API</a> · <a href="<?= $this->url('home') ?>">Tesztoldal</a> · <a href="https://github.com/FranzKriegeld0345/kalyx">Forráskód</a> · <a href="<?= $this->url('journal.admin.index') ?>" rel="nofollow">Szerkesztő</a></p>
     </footer>
 </div>
 </body>

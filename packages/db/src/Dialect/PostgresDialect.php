@@ -19,6 +19,11 @@ final class PostgresDialect extends Dialect
         return true;
     }
 
+    public function like(): string
+    {
+        return 'ILIKE';
+    }
+
     public function returning(string $key): string
     {
         return ' RETURNING ' . $this->quote($key);
